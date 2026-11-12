@@ -14,6 +14,6 @@ export default async function Layout({ children }: Props ) {
       <Sidebar authenticated={ authenticated} />
       { children }
       <Loading />
-      <Footer />
+      <Footer authenticated={ authenticated} />
    </>;
 }

@@ -7,7 +7,7 @@ import { JobsList } from './Jobs-list';
 import { JobI, IExperienceForm } from '@/interfaces';
 import { ExperienceForm } from './Experience-form';
 import { useStorage, useUI } from '@/context';
-import { BaseModal } from './base-modal';
+import { BaseModal } from '../share/base-modal';
 import { createJob, deleteJob, getJobs, updateJob } from '@/actions';
 import { toast } from 'sonner';
 

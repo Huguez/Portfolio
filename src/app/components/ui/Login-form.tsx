@@ -1,7 +1,6 @@
 "use client";
 
 import React from 'react'
-import styles from './LoginForm.module.scss'
 import * as Yup from 'yup';
 import { useStorage, useUI } from '@/context';
 import { useFormik } from 'formik';
@@ -9,7 +8,6 @@ import { login } from '@/actions';
 import { useRouter } from "next/navigation";
 import { toast } from 'sonner';
 import { getShortName } from '@/helpers';
-
 
 interface FormValuesI {
    email: string;
@@ -60,7 +58,7 @@ export const LoginForm = () => {
    })
 
    return (
-      <div className={styles.loginForm}>
+      <div className="block w-full">
          <form onSubmit={handleSubmit} className="flex flex-col gap-5 my-5 sm:my-10" >
 
             <div className="flex flex-col gap-3 mx-auto w-full ">

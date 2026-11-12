@@ -1,7 +1,7 @@
 'use client'
 
 import React, { ChangeEvent, RefObject } from 'react'
-import { ImageFace } from './ImageFace';
+import { ImageFace } from './share/ImageFace';
 import { FieldConfig, FieldInputProps, FormikErrors, FormikTouched } from 'formik';
 import { IAboutMeForm } from '@/interfaces';
 

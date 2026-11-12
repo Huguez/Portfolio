@@ -3,7 +3,7 @@
 import { useUI } from "@/context"
 
 
-export default function Loading() {
+export const Loading = () => {
 
    const { loading } = useUI()
 

@@ -18,12 +18,12 @@ const validationSchema = Yup.object({
    link: Yup.string().required("Link is required"),
 });
 
-interface FormCertificationProps {
+interface CertificationFormProps {
    onAdd: (values: certificateI, edit?: boolean ) => void;
    certification: certificateI | undefined;
 }
 
-export const FormCertification = ( { onAdd, certification }:FormCertificationProps ) => {
+export const CertificationForm = ( { onAdd, certification }:CertificationFormProps ) => {
    const { handleHideModal } = useUI()
    
    const { errors, touched, getFieldProps, setFieldValue, handleSubmit } = useFormik({

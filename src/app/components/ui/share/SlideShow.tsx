@@ -14,13 +14,13 @@ import 'swiper/css/thumbs';
 import 'swiper/css/zoom';
 
 
-interface propsI {
+interface SlideShowProps {
    images: string[];
    title?: string;
    className?: string;
 }
 
-export default function SlideShow( { images, className = "" }:propsI  ) {
+export const SlideShow = ( { images, className = "" }: SlideShowProps  ) => {
 
    const [thumbsSwiper, setThumbsSwiper] = useState<any>( null );
 

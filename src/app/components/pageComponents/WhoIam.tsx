@@ -2,7 +2,7 @@
 
 import { Skills } from "@/interfaces";
 import { useInView } from "react-intersection-observer";
-import { SkillRating } from "../ui/SkillRating";
+import { SkillRating } from "../ui/skill/SkillRating";
 
 interface WhoIamProps {
 	skills: Skills;

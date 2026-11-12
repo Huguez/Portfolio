@@ -7,11 +7,11 @@ import * as Yup from 'yup';
 import { putAboutMe } from "@/actions";
 import { toast } from "sonner";
 import { certificateI, IAboutMeForm, Skill, Skills } from "@/interfaces";
-import { BaseModal } from "./base-modal";
-import { FormCertification } from "./Form-certification";
-import { CertificationsList } from './certifications-list';
-import { SkillsList } from './Skills-list';
+import { BaseModal } from "./share/base-modal";
+import { CertificationForm } from "./certification/Certification-form";
+import { CertificationsList } from './certification/certifications-list';
 import { AboutMeForm } from './About-me-form';
+import { SkillsList } from './skill/Skills-list';
 
 const initialValues: IAboutMeForm = {
    description: ""
@@ -191,7 +191,7 @@ export function AboutMeManager(props: AboutMeFormProps) {
 
    return (<>
       <BaseModal>
-         <FormCertification 
+         <CertificationForm 
             onAdd={handleAddCertification} 
             certification={auxCertification}
          />

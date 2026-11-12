@@ -1,11 +1,12 @@
 'use client';
 
 import Link from "next/link";
-import { FaRegUserCircle, FaHome, FaCode, FaMailBulk  } from "react-icons/fa";
+import { FaRegUserCircle, FaHome, FaCode } from "react-icons/fa";
 import { DownloadCV, UploadCV } from "@/components"
 import { useStorage, useUI } from "@/context";
 import { useRouter } from "next/navigation";
 import { logout } from "@/actions";
+import { FiSend } from "react-icons/fi";
 
 interface SidebarProps {
    authenticated: boolean;
@@ -35,7 +36,6 @@ export default function Sidebar({ authenticated }: SidebarProps) {
       const path = baseRoute + href
       return path
    }
-
 
    return <>
       {showSidebar && <div className="fixed top-0 left-0 w-screen h-screen z-50 bg-black opacity-30 " />}
@@ -96,7 +96,7 @@ export default function Sidebar({ authenticated }: SidebarProps) {
                            href="contact"
                            className="flex items-center p-2 font-bold text-zinc-600 hover:text-gray-100 rounded-lg  hover:bg-blue-500   transition-all duration-300"
                         >
-                           <FaMailBulk className="mr-1" />
+                           <FiSend className="mr-1" />
                            Contact
                         </Link>
                      </li>
@@ -104,8 +104,8 @@ export default function Sidebar({ authenticated }: SidebarProps) {
                      <li className="pt-1" onClick={ () => handleSidebar(false) }>
                         <span
                            onClick={handleLogout}
-                           className="outline-none cursor-pointer rounded-lg py-2 px-4 bg-red-600 hover:bg-red-800 text-sm text-white font-bold transition-all duration-300"
-                           >
+                           className="outline-none cursor-pointer rounded-lg py-2 px-4 bg-white text-normal text-red-600 hover:underline font-bold transition-all duration-300 "
+                        >
                            Log out
                         </span>
                      </li>
