@@ -14,9 +14,11 @@ export { Experience } from "./pageComponents/Experience"
 
 export { ProjectCard } from "./ui/ProjectCard"
 export { CertificateCard } from "./ui/CertificateCard"
-export { default as SlideShow } from "./ui/slideShow/SlideShow"
+export { default as SlideShow } from "./ui/SlideShow"
 export { ContactForm } from "./ui/FormContact"
-export { AboutMeForm } from "./ui/AboutMeForm"
+export { AboutMeManager } from "./ui/About-me-manager"
+export { AboutMeForm } from "./ui/About-me-form"
+
 export { LoginForm } from "./ui/loginForm/LoginForm"
 export { ImageFace } from "./ui/ImageFace"
 export { BaseModal } from "./ui/base-modal"

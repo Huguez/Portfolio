@@ -5,9 +5,8 @@ import { createContext, useContext, useState } from "react";
 
 interface initValuesI {
    showModal: boolean;
-   handleShowModal: (_?:certificateI) => void;
+   handleShowModal: () => void;
    handleHideModal: () => void;
-   certification: certificateI | undefined;
    showSidebar: boolean;
    handleSidebar: ( value: boolean ) => void;
    loading: {
@@ -44,8 +43,6 @@ interface UIProps {
 export function UIProvider( props: UIProps ) {
 
    const [ showModal, setShowModal ] = useState<boolean>(false)
-   
-   const [certification, setCertification] = useState<certificateI| undefined>()
    const [ showSidebar, setShowSidebar ] = useState<boolean>( false )
    const [ show, setShow ] = useState<boolean>( false )
 
@@ -64,26 +61,18 @@ export function UIProvider( props: UIProps ) {
       setShow( true )
    }
 
-   const handleShowModal = (_certification?:certificateI) => {
-      if ( _certification ) {
-         setCertification( _certification )
-      }else{
-         setCertification( undefined )
-      }
-
+   const handleShowModal = () => {
       setShowModal(  true )
    }
 
    const handleHideModal = () => {
       setShowModal(  false )
-      setCertification( undefined )
    }
 
    const values = {
       showModal,
       handleShowModal,
       handleHideModal,
-      certification,
       showSidebar,
       handleSidebar,
       loading: {

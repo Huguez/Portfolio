@@ -15,7 +15,6 @@ interface CertificationsListProps {
 }
 
 export const CertificationsList = ({ handleDeleteCertification, handleEditCertification, certifications, handleShowModal}: CertificationsListProps) => {
-   
    return (
       <div className="w-full md:w-1/2 ">
          <div className="flex flex-row justify-between">

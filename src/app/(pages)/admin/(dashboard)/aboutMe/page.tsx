@@ -1,5 +1,5 @@
 import { getAboutMe } from "@/actions";
-import { AboutMeForm } from "@/components";
+import { AboutMeManager } from "@/components";
 
 export default async function AboutMePage() {
 
@@ -7,7 +7,7 @@ export default async function AboutMePage() {
 
    return (
       <div className="mx-auto max-w-screen-2xl min-w-0">
-         <AboutMeForm {...resp} />
+         <AboutMeManager {...resp} />
       </div>
    )
 }

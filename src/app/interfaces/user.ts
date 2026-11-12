@@ -10,3 +10,7 @@ export interface User {
    updatedAt:   Date;
    uid:         string;
 }
+
+export interface IAboutMeForm {
+   description: string;
+}

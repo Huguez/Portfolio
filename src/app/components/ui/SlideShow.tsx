@@ -8,8 +8,8 @@ import { SwiperSlide, Swiper } from "swiper/react";
 import { FreeMode, Navigation, Thumbs, Zoom } from 'swiper/modules';
 
 import 'swiper/css';
-import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
+import 'swiper/css/free-mode';
 import 'swiper/css/thumbs';
 import 'swiper/css/zoom';
 

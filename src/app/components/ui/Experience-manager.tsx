@@ -34,11 +34,9 @@ const validationSchema = Yup.object({
 export const ExperienceManager = () => {
 
    const [editMode, setEditMode] = useState<boolean>(false)
-   const [showModalExperienceForm, setShowModalExperienceForm] = useState<boolean>(false)
-   const [showModalDeleteJob, setShowModalDeleteJob] = useState<boolean>(false)
+   const { handleHideModal, handleShowModal, loading } = useUI()
    const [myJobs, setMyJobs] = useState<JobI[]>([]);
    const [auxId, setAuxId] = useState<string>("")
-   const { loading } = useUI()
    const { getValue } = useStorage()
 
    const { errors, touched, getFieldProps, setFieldValue, handleSubmit, resetForm } = useFormik({
@@ -46,7 +44,6 @@ export const ExperienceManager = () => {
       onSubmit: async (values: IExperienceForm | JobI, formikHelpers: FormikHelpers<IExperienceForm>) => {
          const { setFieldError, resetForm } = formikHelpers
          const { endDate, startDate } = values
-
 
          if (!!endDate && !!startDate) {
             if (new Date(endDate).getTime() <= new Date(startDate).getTime()) {
@@ -63,7 +60,7 @@ export const ExperienceManager = () => {
                const errors = new Object(resp.errors)
                if (Object.keys(errors).length === 0) {
                   toast.error("Something get wrong, check logs !!!");
-                  setEditMode( false )
+                  setEditMode(false)
                } else {
                   Object.keys(errors).forEach((err: string) => {
                      resp.errors && toast.error(resp.errors[err].msg);
@@ -74,7 +71,6 @@ export const ExperienceManager = () => {
             }
 
          } else {
-
             const resp = await createJob(values, getValue("token"))
 
             if (!resp.ok) {
@@ -89,13 +85,12 @@ export const ExperienceManager = () => {
                loading.stop()
                return;
             }
-
          }
 
          resetForm()
          await fetchJobs()
          loading.stop()
-         setShowModalExperienceForm(false);
+         handleHideModal()
          toast.success(editMode ? "jobs added successfully!!" : "jobs updated successfully!!");
          return
       },
@@ -126,12 +121,12 @@ export const ExperienceManager = () => {
 
    const handleEditJobWithModal = (id: string) => {
       handleEdit(id)
-      setShowModalExperienceForm(true)
+      handleShowModal()
    }
 
    const handleModalDeleteJob = (id: string) => {
       setAuxId(id);
-      setShowModalDeleteJob(true)
+      handleShowModal()
    }
 
    const handleDeleteJob = async () => {
@@ -139,7 +134,7 @@ export const ExperienceManager = () => {
       loading.run()
 
       const resp = await deleteJob(auxId, getValue("token"))
-      
+
       if (!resp.ok) {
          const errors = new Object(resp.errors)
          if (Object.keys(errors).length === 0) {
@@ -151,10 +146,10 @@ export const ExperienceManager = () => {
          }
          return;
       }
-      
+
       await fetchJobs();
-      setShowModalDeleteJob(false)
-      setTimeout( () => loading.stop(), 1000 )
+      handleHideModal()
+      setTimeout(() => loading.stop(), 1000)
    }
 
    const fetchJobs = async () => {
@@ -170,45 +165,42 @@ export const ExperienceManager = () => {
 
    return (<div className='flex flex-row justify-center h-screen'>
 
-      {
-         showModalExperienceForm && <BaseModal>
-            <ExperienceForm
-               extraStyle={"flex"}
-               handleSubmit={handleSubmit}
-               handleCancel={() => { setShowModalExperienceForm(false); resetForm(); setAuxId(""); }}
-               errors={errors}
-               touched={touched}
-               getFieldProps={getFieldProps}
-            />
-         </BaseModal>
-      }
+      <BaseModal>
+         <ExperienceForm
+            extraStyle={"flex"}
+            handleSubmit={handleSubmit}
+            handleCancel={() => { handleHideModal(); resetForm(); setAuxId(""); }}
+            errors={errors}
+            touched={touched}
+            getFieldProps={getFieldProps}
+         />
+      </BaseModal>
 
-      {
-         showModalDeleteJob && <BaseModal>
-            <div className='flex flex-col mx-auto w-3/4'>
-               <p className='text-center text-3xl font-semibold'> Are you sure that want to delete this job ? </p>
-               <div className='flex flex-row justify-center gap-5 mt-10'>
-                  <button
-                     onClick={handleDeleteJob}
-                     className='w-1/3 text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-200 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 focus:outline-none'
-                  >
-                     Delete
-                  </button>
+      <BaseModal>
+         <div className='flex flex-col mx-auto w-3/4'>
+            <p className='text-center text-3xl font-semibold'> Are you sure that want to delete this job ? </p>
+            <div className='flex flex-row justify-center gap-5 mt-10'>
+               <button
+                  onClick={handleDeleteJob}
+                  className='w-1/3 text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-200 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 focus:outline-none'
+               >
+                  Delete
+               </button>
 
-                  <button
-                     onClick={() => { setAuxId(""); setShowModalDeleteJob(false) }}
-                     className='w-1/3 text-slate-700 bg-slate-200 hover:bg-slate-300 focus:ring-4 focus:ring-slate-200 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 focus:outline-none'
-                  >
-                     Cancel
-                  </button>
-               </div>
+               <button
+                  onClick={() => { setAuxId(""); handleHideModal() }}
+                  className='w-1/3 text-slate-700 bg-slate-200 hover:bg-slate-300 focus:ring-4 focus:ring-slate-200 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 focus:outline-none'
+               >
+                  Cancel
+               </button>
             </div>
-         </BaseModal>
-      }
+         </div>
+      </BaseModal>
+   
 
       <JobsList
          jobs={myJobs}
-         handleAddModal={() => { setShowModalExperienceForm(true) }}
+         handleAddModal={() => { handleShowModal() }}
          handleDelete={handleModalDeleteJob}
          handleEdit={handleEdit}
          handleEditJobWithModal={handleEditJobWithModal}

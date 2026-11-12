@@ -36,7 +36,7 @@ export const ImageFace = ({ img, file, onClick }: ImageFaceProps) => {
       >
          <Image
             src={ url }
-             className="block w-full h-auto object-contain rounded-lg"
+            className="block w-full h-auto object-contain rounded-lg"
             alt={ url }
             width={400}
             height={100}

@@ -20,10 +20,11 @@ const validationSchema = Yup.object({
 
 interface FormCertificationProps {
    onAdd: (values: certificateI, edit?: boolean ) => void;
+   certification: certificateI | undefined;
 }
 
-export const FormCertification = ( { onAdd }:FormCertificationProps ) => {
-   const { certification, handleHideModal } = useUI()
+export const FormCertification = ( { onAdd, certification }:FormCertificationProps ) => {
+   const { handleHideModal } = useUI()
    
    const { errors, touched, getFieldProps, setFieldValue, handleSubmit } = useFormik({
       initialValues,
@@ -49,7 +50,6 @@ export const FormCertification = ( { onAdd }:FormCertificationProps ) => {
             {
                certification ? `Editing: '${ certification.title }'` : "Add a new Certification"
             }
-            
          </p>
 
          <hr className="bg-gray-200 h-0.5 w-10/12 mx-auto my-5" />
