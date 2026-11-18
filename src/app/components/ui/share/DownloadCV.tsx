@@ -1,45 +1,29 @@
 'use client'
 
-import { env } from "@/config/env-var";
-
-const baseUrl = env.NEXT_PUBLIC_BASEURL
+import { toast } from "sonner";
 
 export const DownloadCV = () => {
-   
-   const getCV = async () => {
-      try{
-         const endpoint = `${ baseUrl }/user/aboutMe`
 
-         const aux = await fetch( endpoint, { cache: "no-store" } )
-         const blob = await aux.blob()
-         const newBlob = new Blob([blob]);
+   const fetchCV = async () => {
+      try {
+         const link = document.createElement("a");
 
-         const blobUrl = window.URL.createObjectURL(newBlob);
+         link.href = "/api/download-resume";
+         link.download = "Carlos_Huguez_Resume.pdf";
 
-         const link = document.createElement('a');
-         link.href = blobUrl;
-         link.setAttribute('download', `Carlos_Huguez_Resume.pdf`);
          document.body.appendChild(link);
          link.click();
-         
-         if ( link.parentNode ) {
-            link.parentNode.removeChild(link);
-         }
-   
-         // clean up Url
-         window.URL.revokeObjectURL(blobUrl);
-         
-      }catch( err ){
-         console.log( err );
+         link.remove();
+
+      } catch (err) {
+         console.log(err);
+         toast.error("Error downloading CV, please try again later.");
       }
    }
 
-   return <>
-      <span
-         onClick={ getCV }
-         className="outline-none cursor-pointer	 font-bold text-white bg-blue-600 hover:bg-blue-800 rounded-lg text-sm py-2 px-4"
-      >
-         Download CV
-      </span>
-   </>
+   return <span onClick={fetchCV}
+      className="outline-none cursor-pointer	 font-bold text-white bg-blue-600 hover:bg-blue-800 rounded-lg text-sm py-2 px-4"
+   >
+      Download CV
+   </span>
 }

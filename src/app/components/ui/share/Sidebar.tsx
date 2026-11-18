@@ -113,8 +113,8 @@ export default function Sidebar({ authenticated }: SidebarProps) {
                
                <li className="pt-3" onClick={ () => handleSidebar(false) }>
                   {
-                     !authenticated ? <DownloadCV /> : <UploadCV />
-                  }
+                        !authenticated ? <DownloadCV /> : <UploadCV />
+                     }
                </li>
             </ul>
          </div>

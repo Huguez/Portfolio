@@ -10,6 +10,7 @@ export { getCertifications } from "./certification/certifications"
 
 export { getAboutMe } from "./user/getAboutMe"
 export { putAboutMe } from "./user/putAboutMe"
+export { updateResume } from "./user/updateResume"
 
 export { login } from "./auth/login"
 export { getSession } from "./auth/getSession"

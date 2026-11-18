@@ -22,7 +22,9 @@ export { AboutMeForm } from "./ui/About-me-form"
 export { LoginForm } from "./ui/Login-form"
 export { ImageFace } from "./ui/share/ImageFace"
 export { BaseModal } from "./ui/share/base-modal"
+export { UploadCVForm } from "./ui/Upload-cv-form"
 export { CertificationForm } from "./ui/certification/Certification-form"
+
 
 export { ExperienceManager } from "./ui/experience/Experience-manager"
 export { ExperienceForm } from "./ui/experience/Experience-form"
