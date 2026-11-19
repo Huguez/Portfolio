@@ -8,20 +8,20 @@ import { FaTrashAlt } from 'react-icons/fa';
 import { LuPencil } from 'react-icons/lu';
 
 interface CertificationsListProps {
-   handleShowModal: () => void;
+   handleAddCertification: () => void;
    certifications: certificateI[];
    handleDeleteCertification: (_:certificateI)=> void;
    handleEditCertification: (_:certificateI)=> void;
 }
 
-export const CertificationsList = ({ handleDeleteCertification, handleEditCertification, certifications, handleShowModal}: CertificationsListProps) => {
+export const CertificationsList = ({ handleDeleteCertification, handleEditCertification, certifications, handleAddCertification}: CertificationsListProps) => {
    return (
       <div className="w-full md:w-1/2 ">
          <div className="flex flex-row justify-between">
             <h3 className="font-semibold uppercase text-2xl lg:text-3xl text-center my-auto sm:text-left text-blue-600"> Certifications </h3>
 
             <button
-               onClick={() => handleShowModal()}
+               onClick={handleAddCertification}
                className="cursor-pointer font-bold text-green-600 bg-transparent hover:text-green-800 text-5xl">
                <IoIosAddCircle />
             </button>

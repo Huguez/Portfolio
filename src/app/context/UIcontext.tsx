@@ -1,11 +1,22 @@
 "use client"
 
-import { certificateI } from "@/interfaces";
 import { createContext, useContext, useState } from "react";
 
+export enum ModalTypeEnum {
+   CV = 'cv',
+   CERTIFICATION = 'certification',
+   EXPERIENCE = 'experience',
+   SKILL = 'skill'
+};
+
+type ValueOf<T> = T[keyof T]
+
+export type ModalType = ValueOf<typeof ModalTypeEnum>;
+
 interface initValuesI {
+   modalType: ModalType | undefined;
    showModal: boolean;
-   handleShowModal: () => void;
+   handleShowModal: (_:ModalType) => void;
    handleHideModal: () => void;
    showSidebar: boolean;
    handleSidebar: ( value: boolean ) => void;
@@ -18,9 +29,9 @@ interface initValuesI {
 
 const initValues = {
    showModal: false,
-   handleShowModal: (_?:certificateI) => {},
+   modalType: undefined,
+   handleShowModal: (_:ModalType) => {},
    handleHideModal: () => {},
-   certification: undefined,
    showSidebar: false,
    handleSidebar: ( value: boolean ) => {},
    loading: {
@@ -45,6 +56,7 @@ export function UIProvider( props: UIProps ) {
    const [ showModal, setShowModal ] = useState<boolean>(false)
    const [ showSidebar, setShowSidebar ] = useState<boolean>( false )
    const [ show, setShow ] = useState<boolean>( false )
+   const [ modalType, setModalType ] = useState<ModalType | undefined>( undefined )
 
    const handleSidebar = ( value: boolean ) => {
       window.document.body.style.overflow = !value ? 'auto': 'hidden'
@@ -61,16 +73,19 @@ export function UIProvider( props: UIProps ) {
       setShow( true )
    }
 
-   const handleShowModal = () => {
+   const handleShowModal = ( type: ModalType ) => {
       setShowModal(  true )
+      setModalType( type )
    }
 
    const handleHideModal = () => {
       setShowModal(  false )
+      setModalType( undefined )
    }
 
    const values = {
       showModal,
+      modalType,
       handleShowModal,
       handleHideModal,
       showSidebar,

@@ -1,6 +1,6 @@
 "use server"
 
-import { BaseModal, Footer, Header, Loading, Sidebar, UploadCVForm } from "@/components";
+import { Footer, Header, Loading, Sidebar } from "@/components";
 import { getSession } from "@/actions";
 
 interface Props { children: React.ReactNode; }
@@ -14,9 +14,6 @@ export default async function Layout({ children }: Props ) {
       <Sidebar authenticated={ authenticated} />
       { children }
       <Loading />
-      <BaseModal>
-         <UploadCVForm />
-      </BaseModal>
       <Footer authenticated={ authenticated} />
    </>;
 }

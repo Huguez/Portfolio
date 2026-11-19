@@ -1,7 +1,7 @@
 'use client'
 
 import React, { ChangeEvent, useEffect, useRef, useState } from 'react'
-import { useStorage, useUI } from "@/context";
+import { ModalTypeEnum, useStorage, useUI } from "@/context";
 import { useFormik } from "formik"
 import * as Yup from 'yup';
 import { putAboutMe } from "@/actions";
@@ -31,7 +31,7 @@ interface AboutMeFormProps {
 export function AboutMeManager(props: AboutMeFormProps) {
 
    const { image, description, certifications = [], skills = [] } = props
-   const { loading, handleShowModal } = useUI()
+   const { loading, handleShowModal, modalType } = useUI()
    const { getValue } = useStorage()
 
    const imageRef = useRef<HTMLInputElement>(null)
@@ -43,7 +43,7 @@ export function AboutMeManager(props: AboutMeFormProps) {
    const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
       const { files } = event.target
 
-      if ( !files || files.length) {
+      if (!files || files.length) {
          return
       }
 
@@ -132,17 +132,17 @@ export function AboutMeManager(props: AboutMeFormProps) {
       if (certification.title.trim() === "") {
          return
       }
-      setAuxCertification( certification )
-      handleShowModal()
+      setAuxCertification(certification)
+      handleShowModal(ModalTypeEnum.CERTIFICATION)
    }
 
    const handleAddSkill = () => {
-      const draftSkills = [...auxSkills]
-      draftSkills.push({
+      const draftSkills = [ {
          name: "",
          stars: 0,
          edit: true
-      });
+      }, ...auxSkills]
+      
       setAuxSkills(draftSkills)
    }
 
@@ -188,18 +188,20 @@ export function AboutMeManager(props: AboutMeFormProps) {
       setAuxSkills(skills)
       setTimeout(() => loading.stop(), 1000)
    }, [])
-
+   
    return (<>
-      <BaseModal>
-         <CertificationForm 
-            onAdd={handleAddCertification} 
-            certification={auxCertification}
-         />
-      </BaseModal>
+      {
+         modalType === ModalTypeEnum.CERTIFICATION && <BaseModal>
+            <CertificationForm
+               onAdd={handleAddCertification}
+               certification={auxCertification}
+            />
+         </BaseModal>
+      }
 
       <AboutMeForm
          handleSubmit={handleSubmit}
-         getFieldProps={ getFieldProps }
+         getFieldProps={getFieldProps}
          image={image}
          file={file}
          imageRef={imageRef}
@@ -214,18 +216,18 @@ export function AboutMeManager(props: AboutMeFormProps) {
 
          <CertificationsList
             certifications={auxCertifications}
-            handleShowModal={handleShowModal}
+            handleAddCertification={ ()=> { handleShowModal(ModalTypeEnum.CERTIFICATION) } }
             handleDeleteCertification={handleDeleteCertification}
             handleEditCertification={handleEditCertification}
          />
 
          <SkillsList
-            skills={ auxSkills }
-            handleAddSkill={ handleAddSkill }
-            handleChangeSkills={ handleChangeSkills }
-            handleSaveSkill={ handleSaveSkill }
-            handleDeleteSkill={ handleDeleteSkill }
-            handleEditSkill={ handleEditSkill }
+            skills={auxSkills}
+            handleAddSkill={handleAddSkill}
+            handleChangeSkills={handleChangeSkills}
+            handleSaveSkill={handleSaveSkill}
+            handleDeleteSkill={handleDeleteSkill}
+            handleEditSkill={handleEditSkill}
          />
       </div>
    </>)

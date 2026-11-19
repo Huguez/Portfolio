@@ -5,14 +5,14 @@ import { FileUploader } from "react-drag-drop-files"
 import { PDFViewer } from '@embedpdf/viewer-react';
 import { useUI } from "@/context/UIcontext";
 import { updateResume } from "@/actions";
-import { useStorage } from "@/context";
+import { useStorage, ModalTypeEnum } from '@/context';
 import { toast } from "sonner";
 
 const fileTypes = ["PDF"];
 
 export const UploadCVForm = () => {
 
-   const { handleHideModal, loading } = useUI()
+   const { handleHideModal, loading, modalType } = useUI()
    const { getValue } = useStorage()
    const [file, setFile] = useState<File | undefined>(undefined)
 
@@ -60,6 +60,10 @@ export const UploadCVForm = () => {
       } catch (error) {
          console.error("Error saving CV:", error);
       }
+   }
+
+   if ( modalType !== ModalTypeEnum.CV ) {
+      return null
    }
 
    return (

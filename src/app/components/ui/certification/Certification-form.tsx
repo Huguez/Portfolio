@@ -26,7 +26,7 @@ interface CertificationFormProps {
 export const CertificationForm = ( { onAdd, certification }:CertificationFormProps ) => {
    const { handleHideModal } = useUI()
    
-   const { errors, touched, getFieldProps, setFieldValue, handleSubmit } = useFormik({
+   const { errors, touched, getFieldProps, setFieldValue, handleSubmit, resetForm } = useFormik({
       initialValues,
       onSubmit: (values: certificateI, { resetForm }) => {
          onAdd( values, !!certification )
@@ -100,7 +100,7 @@ export const CertificationForm = ( { onAdd, certification }:CertificationFormPro
 
             <button
                type='button'
-               onClick={handleHideModal}
+               onClick={() => { handleHideModal(), resetForm() } }
                className="outline-none cursor-pointer	font-bold text-gray-700 bg-gray-300 hover:bg-gray-400 rounded-lg text-sm py-2 px-4 w-full md:w-2/3 lg:w-1/2 mx-auto"
             >
                Cancel

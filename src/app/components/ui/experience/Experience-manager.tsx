@@ -6,7 +6,7 @@ import * as Yup from "yup"
 import { JobsList } from './Jobs-list';
 import { JobI, IExperienceForm } from '@/interfaces';
 import { ExperienceForm } from './Experience-form';
-import { useStorage, useUI } from '@/context';
+import { ModalTypeEnum, useStorage, useUI } from '@/context';
 import { BaseModal } from '../share/base-modal';
 import { createJob, deleteJob, getJobs, updateJob } from '@/actions';
 import { toast } from 'sonner';
@@ -34,7 +34,7 @@ const validationSchema = Yup.object({
 export const ExperienceManager = () => {
 
    const [editMode, setEditMode] = useState<boolean>(false)
-   const { handleHideModal, handleShowModal, loading } = useUI()
+   const { handleHideModal, handleShowModal, loading, modalType } = useUI()
    const [myJobs, setMyJobs] = useState<JobI[]>([]);
    const [auxId, setAuxId] = useState<string>("")
    const { getValue } = useStorage()
@@ -121,12 +121,12 @@ export const ExperienceManager = () => {
 
    const handleEditJobWithModal = (id: string) => {
       handleEdit(id)
-      handleShowModal()
+      handleShowModal(ModalTypeEnum.EXPERIENCE)
    }
 
    const handleModalDeleteJob = (id: string) => {
       setAuxId(id);
-      handleShowModal()
+      handleShowModal(ModalTypeEnum.EXPERIENCE)
    }
 
    const handleDeleteJob = async () => {
@@ -165,42 +165,45 @@ export const ExperienceManager = () => {
 
    return (<div className='flex flex-row justify-center h-screen'>
 
-      <BaseModal>
-         <ExperienceForm
-            extraStyle={"flex"}
-            handleSubmit={handleSubmit}
-            handleCancel={() => { handleHideModal(); resetForm(); setAuxId(""); }}
-            errors={errors}
-            touched={touched}
-            getFieldProps={getFieldProps}
-         />
-      </BaseModal>
+      {
+         modalType === ModalTypeEnum.EXPERIENCE && <BaseModal>
+            <ExperienceForm
+               extraStyle={"flex"}
+               handleSubmit={handleSubmit}
+               handleCancel={() => { handleHideModal(); resetForm(); setAuxId(""); }}
+               errors={errors}
+               touched={touched}
+               getFieldProps={getFieldProps}
+            />
+         </BaseModal>
+      }
 
-      <BaseModal>
-         <div className='flex flex-col mx-auto w-3/4'>
-            <p className='text-center text-3xl font-semibold'> Are you sure that want to delete this job ? </p>
-            <div className='flex flex-row justify-center gap-5 mt-10'>
-               <button
-                  onClick={handleDeleteJob}
-                  className='w-1/3 text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-200 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 focus:outline-none'
-               >
-                  Delete
-               </button>
+      {
+         modalType === ModalTypeEnum.EXPERIENCE && <BaseModal>
+            <div className='flex flex-col mx-auto w-3/4'>
+               <p className='text-center text-3xl font-semibold'> Are you sure that want to delete this job ? </p>
+               <div className='flex flex-row justify-center gap-5 mt-10'>
+                  <button
+                     onClick={handleDeleteJob}
+                     className='w-1/3 text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-200 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 focus:outline-none'
+                  >
+                     Delete
+                  </button>
 
-               <button
-                  onClick={() => { setAuxId(""); handleHideModal() }}
-                  className='w-1/3 text-slate-700 bg-slate-200 hover:bg-slate-300 focus:ring-4 focus:ring-slate-200 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 focus:outline-none'
-               >
-                  Cancel
-               </button>
+                  <button
+                     onClick={() => { setAuxId(""); handleHideModal() }}
+                     className='w-1/3 text-slate-700 bg-slate-200 hover:bg-slate-300 focus:ring-4 focus:ring-slate-200 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 focus:outline-none'
+                  >
+                     Cancel
+                  </button>
+               </div>
             </div>
-         </div>
-      </BaseModal>
-   
+         </BaseModal>
+      }
 
       <JobsList
          jobs={myJobs}
-         handleAddModal={() => { handleShowModal() }}
+         handleAddModal={() => { handleShowModal(ModalTypeEnum.EXPERIENCE) }}
          handleDelete={handleModalDeleteJob}
          handleEdit={handleEdit}
          handleEditJobWithModal={handleEditJobWithModal}
