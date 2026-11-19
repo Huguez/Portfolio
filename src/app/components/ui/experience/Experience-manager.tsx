@@ -166,7 +166,7 @@ export const ExperienceManager = () => {
    return (<div className='flex flex-row justify-center h-screen'>
 
       {
-         modalType === ModalTypeEnum.EXPERIENCE && <BaseModal>
+         modalType === ModalTypeEnum.EXPERIENCE && !auxId && <BaseModal>
             <ExperienceForm
                extraStyle={"flex"}
                handleSubmit={handleSubmit}
@@ -179,7 +179,7 @@ export const ExperienceManager = () => {
       }
 
       {
-         modalType === ModalTypeEnum.EXPERIENCE && <BaseModal>
+         modalType === ModalTypeEnum.EXPERIENCE && auxId && <BaseModal>
             <div className='flex flex-col mx-auto w-3/4'>
                <p className='text-center text-3xl font-semibold'> Are you sure that want to delete this job ? </p>
                <div className='flex flex-row justify-center gap-5 mt-10'>

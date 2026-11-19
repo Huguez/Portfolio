@@ -25,7 +25,7 @@ export default async function Home() {
       
 			<Experience jobs={ jobs } />
       
-			{/* <Projects /> */}
+			<Projects />
 		</main>
 	);
 }
