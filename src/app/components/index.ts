@@ -1,7 +1,7 @@
 
-export { default as  Header} from "./ui/share/Header"
-export { default as  Footer} from "./ui/share/Footer"
-export { default as  Sidebar} from "./ui/share/Sidebar"
+export { default as Header } from "./ui/share/Header"
+export { default as Footer } from "./ui/share/Footer"
+export { default as Sidebar } from "./ui/share/Sidebar"
 export { DownloadCV } from "./ui/share/DownloadCV"
 export { UploadCV } from "./ui/share/UploadCV"
 
@@ -24,7 +24,8 @@ export { ImageFace } from "./ui/share/ImageFace"
 export { BaseModal } from "./ui/share/base-modal"
 export { UploadCVForm } from "./ui/Upload-cv-form"
 export { CertificationForm } from "./ui/certification/Certification-form"
-
+export { SearchBar } from "./ui/Search-bar"
+export { ProjectsManager } from "./ui/Projects-manager"
 
 export { ExperienceManager } from "./ui/experience/Experience-manager"
 export { ExperienceForm } from "./ui/experience/Experience-form"

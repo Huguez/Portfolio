@@ -1,9 +1,8 @@
+'use server'
+
 import { Metadata } from "next/types";
-
 import { Hello, Projects, WhoIam, Experience } from "@/components";
-import { getAboutMe } from "@/actions";
-import { getJobs } from "@/actions";
-
+import { getAboutMe, getJobs, getProjects } from "@/actions";
 
 export const metadata: Metadata = {
   title: "Carlos Huguez's Portfolio",
@@ -16,16 +15,17 @@ export default async function Home() {
 
 	const { skills = [] } = await getAboutMe();
 
+	const { projects = [] } = await getProjects(1, 3);
+
 	return (
 		<main className="bg-gray-50 min-h-screen">
-		
 			<Hello />
 
 			<WhoIam skills={skills} />
       
 			<Experience jobs={ jobs } />
       
-			<Projects />
+			<Projects projects={ projects } />
 		</main>
 	);
 }
