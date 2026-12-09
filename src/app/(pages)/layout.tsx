@@ -1,4 +1,4 @@
-"use server"
+'use server'
 
 import { Footer, Header, Loading, Sidebar } from "@/components";
 import { getSession } from "@/actions";

@@ -18,7 +18,7 @@ export const getProjects = async (pages: number, limit: number): Promise<getAllP
          limit: limit.toString()
       }).toString();
 
-      const endpoint = `${baseUrl}/project?${params}`
+      const endpoint = `${baseUrl}/project`
 
       const resp = await fetch(endpoint, {
          method: "GET",

@@ -3,8 +3,10 @@
 import { getProjects } from "@/actions";
 import { ProjectCard, SearchBar } from "@/components";
 import type { IProject } from "@/interfaces";
+import { LuSearchCode } from "react-icons/lu";
 
-export default async function ProjectsPage() {
+
+export default async function Page() {
 
    const { projects = [] } = await getProjects(1, 3);
 
@@ -21,11 +23,26 @@ export default async function ProjectsPage() {
 
             <SearchBar />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 m-5 gap-5 sm:gap-10">
+            <div className="my-5">
                {
-                  projects.map((p: IProject) => (
-                     <ProjectCard key={p.id} project={p} />
-                  ))
+                  projects.length === 0 && (
+                     <div className="w-full content-center flex flex-col gap-2">
+
+                        <div className="bg-blue-100 rounded-lg mx-auto w-fit p-2">
+                           <LuSearchCode className=" text-blue-800" size={70} />
+                        </div>
+
+                        <p className="text-center text-3xl font-bold text-blue-800">Projects Not Found !</p>
+
+                        <p className="text-gray-500 text-center">We couldn't find any projects matching your search or selected filters. <br /> Try adjusting your criteria.</p>
+
+                        <button type="button"
+                           className="outline-none cursor-pointer	font-bold text-white bg-blue-600 hover:bg-blue-800 rounded-lg text-sm py-2 px-4 mx-auto"
+                        >
+                           Clear all filters
+                        </button>
+                     </div>
+                  )
                }
             </div>
 

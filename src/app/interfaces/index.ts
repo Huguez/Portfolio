@@ -1,5 +1,5 @@
 export type { certificateI } from "./certificate"
-export type { IContentItem, IProject, IProjects, Tag, Tags } from "./project"
+export type { IContentItem, IProject, IProjects, Tag, Tags, ProjectType } from "./project"
 export type { JobI, IExperienceForm } from "./jobs"
 export type { User, IAboutMeForm } from "./user"
 export type { Skill, Skills } from "./skill"

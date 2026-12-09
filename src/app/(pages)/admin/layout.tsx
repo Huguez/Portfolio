@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import { BaseModal, UploadCVForm } from "@/components";
 import { ModalTypeEnum, useUI } from "@/context/UIcontext";

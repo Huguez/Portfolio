@@ -26,6 +26,7 @@ export { UploadCVForm } from "./ui/Upload-cv-form"
 export { CertificationForm } from "./ui/certification/Certification-form"
 export { SearchBar } from "./ui/Search-bar"
 export { ProjectsManager } from "./ui/Projects-manager"
+export { ProjectForm } from "./ui/Project-form"
 
 export { ExperienceManager } from "./ui/experience/Experience-manager"
 export { ExperienceForm } from "./ui/experience/Experience-form"

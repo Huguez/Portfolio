@@ -1,4 +1,3 @@
-'use server'
 
 import { Metadata } from "next/types";
 import { Hello, Projects, WhoIam, Experience } from "@/components";
