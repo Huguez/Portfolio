@@ -110,7 +110,6 @@ export const ProjectForm = ({ }: ProjectFormProps) => {
 
          const resp = await createProject(formData, getValue("token"))
          
-         console.log( "resp: ", resp );
 
          if (!resp.ok) {
             const errors = new Object(resp.errors)
@@ -126,11 +125,11 @@ export const ProjectForm = ({ }: ProjectFormProps) => {
             return;
          }
 
-         resetForm()
-         router.push("/admin/projects/")
-         setFile(undefined)
-         setContentList([])
-         toast.success("Project created successfully !!!")
+         // resetForm()
+         // router.push("/admin/projects/")
+         // setFile(undefined)
+         // setContentList([])
+         // toast.success("Project created successfully !!!")
          setTimeout( () => loading.stop(), 2000 )
       },
       validationSchema,

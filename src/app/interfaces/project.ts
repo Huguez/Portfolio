@@ -37,8 +37,8 @@ export interface IProject {
    tags: Tags;
    image: string;
    body: IContentItem[];
-   createdAt: string;
-   updatedAt: string;
+   createdAt: Date;
+   updatedAt: Date;
 }
 
 export type IProjects = IProject[];

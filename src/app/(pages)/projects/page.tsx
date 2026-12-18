@@ -8,7 +8,7 @@ import { LuSearchCode } from "react-icons/lu";
 
 export default async function Page() {
 
-   const { projects = [] } = await getProjects(1, 3);
+   const { projects = [], count } = await getProjects(1, 3);
 
    return (
       <div className="container mx-auto">
@@ -21,7 +21,7 @@ export default async function Page() {
                <p className="mb-2 font-light text-sm md:text-base lg:text-xl text-center text-gray-600"> A collection of my creations </p>
             </div>
 
-            <SearchBar />
+            {/* <SearchBar /> */}
 
             <div className="my-5">
                {

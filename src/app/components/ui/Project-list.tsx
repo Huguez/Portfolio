@@ -1,0 +1,102 @@
+'use client'
+
+import React from 'react'
+import { DisplayMode, IProject, IProjects } from '@/interfaces'
+import { LuPencil } from 'react-icons/lu';
+import { FaTrashAlt } from 'react-icons/fa';
+import { Badge } from './share/Badge';
+import { ProjectCard } from './share/ProjectCard';
+
+interface ProjectsListProps {
+   projects: IProjects;
+   displayMode: DisplayMode;
+}
+
+export const ProjectList = ({ projects, displayMode }: ProjectsListProps) => {
+
+   const getFullDate = (project: IProject) => {
+      const myDate = new Date(project.createdAt)
+      return `${myDate.getDate() < 10 ? "0" + myDate.getDate() : myDate.getDate()}/${myDate.getMonth()}/${myDate.getFullYear()}`
+   }
+
+   const handleEdithProject = (project: IProject) => {
+      console.log("handleEdithProject: ", project.slung);
+   }
+
+   const handleDeleteProject = (project: IProject) => {
+      console.log("handleDeleteProject: ", project.id);
+   }
+
+   return (<>
+      {displayMode === 'list' ?
+         <div className="overflow-x-auto px-0 py-6">
+            <table className="mt-4 w-full min-w-[1000px] table-fixed text-left">
+               <thead>
+                  <tr>
+                     <th className="w-16 p-4">#</th>
+                     <th className="w-15 p-4">Title</th>
+                     <th className="w-25 p-4">Image</th>
+                     <th className="w-[300px] p-4">Description</th>
+                     <th className="w-[180px] p-4">Tags</th>
+                     <th className="w-fit p-4">Created At</th>
+                     <th className="w-28 p-4 text-right">Actions</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {projects.map((project, index) => (
+                     <tr
+                        key={`project-${project.id}-row-${index}`}
+                        className="border-b border-blue-gray-50 align-middle"
+                     >
+                        <td className="p-4">
+                           {index + 1}
+                        </td>
+
+                        <td className="p-4 truncate">
+                           {project.title}
+                        </td>
+
+                        <td className="p-4">
+                           {"project.image"}
+                        </td>
+
+                        <td className="p-4">
+                           <p className="truncate">
+                              {project.description}
+                           </p>
+                        </td>
+
+                        <td className="p-4">
+                           <div className="grid grid-cols-2 gap-2 ">
+                              {project.tags.map(tag => (
+                                 <Badge key={tag} tag={tag} />
+                              ))}
+                           </div>
+                        </td>
+
+                        <td className="p-4">
+                           {
+                              getFullDate(project)
+                           }
+                        </td>
+
+                        <td className="p-4">
+                           <div className="flex items-center justify-end gap-2">
+                              <LuPencil onClick={() => handleEdithProject(project)} className="cursor-pointer text-xl text-blue-600" />
+
+                              <FaTrashAlt onClick={() => handleDeleteProject(project)} className="cursor-pointer text-xl text-red-600" />
+                           </div>
+                        </td>
+                     </tr>
+                  ))}
+               </tbody>
+            </table>
+         </div > :
+         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch'>
+            {projects.length > 0 && projects.map((project: IProject, index: number) => (
+               <ProjectCard project={project} key={`project-card-${index}`} />
+            ))}
+         </div>
+      }
+   </>)
+}

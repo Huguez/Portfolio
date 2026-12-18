@@ -1,6 +1,6 @@
 'use client'
 
-import React, { ChangeEvent, KeyboardEvent, useState } from 'react'
+import React, { ChangeEvent, KeyboardEvent } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { type DateRange } from 'react-day-picker'
 import { FaBorderAll, FaCalendarAlt, FaListUl } from 'react-icons/fa'
@@ -11,23 +11,35 @@ import { format } from "date-fns";
 import { cn, TAGS } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import type { Tag } from '@/interfaces';
+import type { DisplayMode, Tag, Tags } from '@/interfaces';
 
-interface SearchBarProps { }
+interface SearchBarProps {
+   displayMode: DisplayMode;
+   handleDisplayMode: () => void;
+   paginationNumber: number;
+   handlePagination: (e: ChangeEvent<HTMLSelectElement>) => void;
+   date: DateRange;
+   handleRangeSelect: () => void;
+   searchTerm: string;
+   handleClearSearch: () => void;
+   orderBy: string;
+   tags: Tags;
+   handleReset: () => void;
+   handleChange: (e: ChangeEvent<HTMLInputElement>) => void;
+   handleOrderBy: (e: ChangeEvent<HTMLSelectElement>) => void;
+   handleTags: (_?: Tag) => void;
+   handleKeyDown: (evt: KeyboardEvent<HTMLInputElement>) => void;
+}
 
-type ModeDisplay = 'card' | 'list'
-
-export const SearchBar = ({ }: SearchBarProps) => {
-
-   const [date, setDate] = useState<DateRange>({ from: undefined, to: undefined });
-   const [searchTerm, setSearchTerm] = useState<string>("")
-   const [orderBy, setOrderBy] = useState<string>("")
-   const [tags, setTags] = useState<Tag[]>([])
-   const [modeDisplay, setModeDisplay] = useState<ModeDisplay>('list')
-
-   const handleRangeSelect = (range?: DateRange) => {
-      setDate(range || { from: undefined, to: undefined });
-   }
+export const SearchBar = ({
+   displayMode, paginationNumber, date,
+   searchTerm, orderBy, tags,
+   handleClearSearch, handleKeyDown,
+   handleChange, handlePagination,
+   handleDisplayMode, handleReset,
+   handleRangeSelect, handleOrderBy,
+   handleTags
+}: SearchBarProps) => {
 
    const getDateLabel = () => {
       if (!date?.from) return "Development period";
@@ -39,52 +51,11 @@ export const SearchBar = ({ }: SearchBarProps) => {
       return `${format(date.from, "MMM dd, yyyy")} - ${format(date.to, "MMM dd, yyyy")}`;
    }
 
-   const handleReset = () => {
-      setDate({ from: undefined, to: undefined })
-      setSearchTerm("")
-   }
-
-   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-      const { value } = e.target
-      const term = value
-
-      setSearchTerm(term)
-   }
-
-   const handleKeyDown = (evt: KeyboardEvent<HTMLInputElement>) => {
-      const keyCode = evt.key;
-
-      if (keyCode === 'Enter') {
-         // ToDo: trigger fetchProject({...}) with trim()
-
-      }
-   }
-
-   const handleTags = (tag?: Tag) => {
-      if (!tag) {
-         setTags([])
-         return
-      }
-
-      if (tags.includes(tag)) {
-         const auxTags = tags.filter(_tag => _tag !== tag)
-         setTags(auxTags)
-         return
-      }
-
-      setTags(prevState => [tag, ...prevState])
-   }
-
-   const handleOrderBy = (e: ChangeEvent<HTMLSelectElement>) => {
-      const { value } = e.target
-      setOrderBy(value)
-   }
-
    return (<>
-      <div className="mt-5 flex flex-col justify-between gap-3">
+      <div className="mt-5 w-full min-w-96 flex flex-col justify-between gap-3">
          <div className="flex flex-col sm:flex-row justify-center sm:justify-between px-1 sm:mx-2 gap-3">
 
-            <div className="flex flex-row items-center border border-gray-200 cursor-pointer rounded-lg outline-none bg-white gap-2 px-2 py-1">
+            <div className="flex flex-row items-center border border-gray-200 cursor-pointer rounded-lg bg-white gap-2 px-2 py-1 outline-none focus:ring-4 focus:ring-blue-300">
                <IoSearch className="text-3xl text-blue-500 hover:text-blue-700 cursor-pointer" />
 
                <input
@@ -99,7 +70,7 @@ export const SearchBar = ({ }: SearchBarProps) => {
                   autoComplete="off"
                />
 
-               <IoIosClose className="text-3xl text-gray-500 hover:text-gray-700 cursor-pointer" onClick={() => setSearchTerm("")} />
+               <IoIosClose className="text-3xl text-gray-500 hover:text-gray-700 cursor-pointer" onClick={handleClearSearch} />
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2">
@@ -136,8 +107,8 @@ export const SearchBar = ({ }: SearchBarProps) => {
                         <input
                            type="checkbox"
                            className="sr-only peer"
-                           checked={modeDisplay === 'card'}
-                           onChange={() => modeDisplay === 'card' ? setModeDisplay('list') : setModeDisplay('card')}
+                           checked={displayMode === 'card'}
+                           onChange={handleDisplayMode}
                         />
 
                         <div
@@ -153,36 +124,66 @@ export const SearchBar = ({ }: SearchBarProps) => {
                            <FaBorderAll className="text-white text-lg z-10" />
                         </div>
                      </label>
+                  </div>
+
+                  <div className='block sm:hidden flex flex-row gap-2'>
+                     <select
+                        value={paginationNumber}
+                        onChange={(e) => handlePagination(e)}
+                        name='paginationNumber'
+                        className={cn(
+                           "px-2 border rounded-lg border-gray-300 bg-blue-50 hover:bg-blue-100 ",
+                           "text-sm text-blue-600 hover:text-blue-700",
+                           "outline-none focus:ring-4 focus:ring-blue-300 cursor-pointer"
+                        )
+
+                        }
+                     >
+                        <option value={5} className="bg-white text-gray-600 text-sm"> 5 </option>
+                        <option value={10} className="bg-white text-gray-600 text-sm"> 10 </option>
+                        <option value={15} className="bg-white text-gray-600 text-sm"> 15 </option>
+                        <option value={20} className="bg-white text-gray-600 text-sm"> 20 </option>
+                        <option value={25} className="bg-white text-gray-600 text-sm"> 25 </option>
+                     </select>
 
                      <select
                         value={orderBy}
                         onChange={handleOrderBy}
                         name='orderBy'
-                        className="px-2 cursor-pointer border rounded-lg text-sm border-gray-300 bg-blue-50 hover:bg-blue-100 text-blue-600 hover:text-blue-700 focus:ring-4 focus:ring-blue-300 "
+                        className={cn(
+                           "px-2 border rounded-lg border-gray-300 bg-blue-50 hover:bg-blue-100",
+                           "text-blue-600 hover:text-blue-700 text-sm",
+                           "cursor-pointer focus:ring-4 focus:ring-blue-300"
+                        )}
                      >
                         <option value={""} className="bg-white text-gray-600 text-sm" > Order by </option>
                         <option value={"Oldest"} className="bg-white text-gray-600 text-sm" > Oldest </option>
                         <option value={"Newest"} className="bg-white text-gray-600 text-sm" > Newest </option>
-                        <option value={"A - Z"} className="bg-white text-gray-600 text-sm" > A - Z </option>
-                        <option value={"Z - A"} className="bg-white text-gray-600 text-sm" > Z - A </option>
+                        <option value={"A - Z"} className="bg-white text-gray-600 text-sm" > A - Z (Title) </option>
+                        <option value={"Z - A"} className="bg-white text-gray-600 text-sm" > Z - A (Title) </option>
                      </select>
-                  </div>
 
-                  <button
-                     className='sm:hidden block p-2 cursor-pointer border rounded-xl border-gray-300 bg-blue-50 hover:bg-blue-100 text-blue-600 hover:text-blue-700 focus:ring-4 focus:ring-blue-300'
-                     title='Reset'
-                     onClick={handleReset}
-                  >
-                     <RxReset className='text-xl font-black' />
-                  </button>
+                     <button
+                        className={cn(
+                           "p-2 border rounded-xl ",
+                           "text-blue-600 hover:text-blue-700 border-gray-300 bg-blue-50 hover:bg-blue-100",
+                           "cursor-pointer outline-none focus:ring-4 focus:ring-blue-300",
+                        )}
+                        title='Reset'
+                        onClick={handleReset}
+                     >
+                        <RxReset className='text-xl font-black' />
+                     </button>
+                  </div>
                </div>
             </div>
          </div>
 
-         <div className='flex flex-col sm:flex-row justify-between px-1 sm:mx-2'>
-            <div className=''>
-               <div className='flex flex-row flex-wrap justify-center sm:justify-start gap-3 mt-3 '>
 
+         <div className='flex flex-row justify-between gap-2'>
+
+            <div className='my-auto w-full'>
+               <div className='flex gap-2 justify-center sm:justify-start'>
                   <span onClick={() => handleTags()}
                      className={cn(
                         "text-center cursor-pointer border border-solid text-xs font-medium px-1.5 py-1 max-w-24 rounded-xl",
@@ -231,16 +232,59 @@ export const SearchBar = ({ }: SearchBarProps) => {
                </div>
             </div>
 
-            <button
-               className='hidden sm:block p-2 cursor-pointer border rounded-xl border-gray-300 bg-blue-50 hover:bg-blue-100 text-blue-600 hover:text-blue-700 focus:ring-4 focus:ring-blue-300'
-               title='Reset'
-               onClick={handleReset}
-            >
-               <RxReset className='text-xl font-black' />
-            </button>
+            <div className='hidden sm:flex flex flex-row gap-2'>
+               <select
+                  value={paginationNumber}
+                  onChange={(e) => handlePagination(e)}
+                  name='paginationNumber'
+                  className={cn(
+                     "px-2 border rounded-lg border-gray-300 bg-blue-50 hover:bg-blue-100 ",
+                     "text-sm text-blue-600 hover:text-blue-700",
+                     "outline-none focus:ring-4 focus:ring-blue-300 cursor-pointer"
+                  )
+
+                  }
+               >
+                  <option value={5} className="bg-white text-gray-600 text-sm"> 5 </option>
+                  <option value={10} className="bg-white text-gray-600 text-sm"> 10 </option>
+                  <option value={15} className="bg-white text-gray-600 text-sm"> 15 </option>
+                  <option value={20} className="bg-white text-gray-600 text-sm"> 20 </option>
+                  <option value={25} className="bg-white text-gray-600 text-sm"> 25 </option>
+               </select>
+
+               <select
+                  value={orderBy}
+                  onChange={handleOrderBy}
+                  name='orderBy'
+                  className={cn(
+                     "px-2 border rounded-lg border-gray-300 bg-blue-50 hover:bg-blue-100",
+                     "text-blue-600 hover:text-blue-700 text-sm",
+                     "cursor-pointer focus:ring-4 focus:ring-blue-300"
+                  )}
+               >
+                  <option value={""} className="bg-white text-gray-600 text-sm" > Order by </option>
+                  <option value={"Oldest"} className="bg-white text-gray-600 text-sm" > Oldest </option>
+                  <option value={"Newest"} className="bg-white text-gray-600 text-sm" > Newest </option>
+                  <option value={"A - Z"} className="bg-white text-gray-600 text-sm" > A - Z (Title) </option>
+                  <option value={"Z - A"} className="bg-white text-gray-600 text-sm" > Z - A (Title) </option>
+               </select>
+
+               <button
+                  className={cn(
+                     "p-2 border rounded-xl ",
+                     "text-blue-600 hover:text-blue-700 border-gray-300 bg-blue-50 hover:bg-blue-100",
+                     "cursor-pointer outline-none focus:ring-4 focus:ring-blue-300",
+                  )}
+                  title='Reset'
+                  onClick={handleReset}
+               >
+                  <RxReset className='text-xl font-black' />
+               </button>
+            </div>
+
          </div>
       </div>
-      <hr className='my-5 w-11/12 mx-auto' />
+      <hr className='my-5 w-full sm:w-9/12  mx-auto' />
    </>
    )
 }
