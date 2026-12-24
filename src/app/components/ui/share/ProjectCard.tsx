@@ -7,12 +7,17 @@ import Link from "next/link"
 import { FaArrowRight } from "react-icons/fa";
 import { cn } from '@/lib';
 import { Badge } from '@/components';
+import { usePathname } from 'next/navigation';
 
 interface ProjectCardProps {
    project: Partial<IProject>;
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+   const pathname = usePathname()
+   const isAdmin: boolean = !!pathname.includes("admin")
+
+   const href = isAdmin ? `/admin/projects/${project.slung}` : `/projects/${project.slung}`
 
    return (
       <div className={cn(
@@ -39,7 +44,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <section className='flex flex-row flex-wrap gap-1 my-1'>
                {!!project.tags && project.tags.map((tag, index) => <Badge key={project.title + "-" + tag + "-" + index} tag={tag} />)}
             </section>
-            <Link href="/projects/wawa"
+            <Link href={ href }
                className={cn(
                   "w-fit inline-flex items-center px-3 py-2 mt-5 bg-blue-700 rounded-lg hover:bg-blue-800",
                   "text-sm font-medium text-center text-white",

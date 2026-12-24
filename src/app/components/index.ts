@@ -30,6 +30,7 @@ export { ProjectForm } from "./ui/Project-form"
 export { ProjectList } from "./ui/Project-list"
 export { Pagination } from "./ui/Pagination"
 export { Badge } from "./ui/share/Badge"
+export { ButtonFloat} from "./ui/share/button-float"
 
 export { ExperienceManager } from "./ui/experience/Experience-manager"
 export { ExperienceForm } from "./ui/experience/Experience-form"

@@ -1,11 +1,15 @@
 'use client'
 
 import React from 'react'
+import placeholder from '/public/imgs/placeholder.jpg';
+import Image from "next/image"
 import { DisplayMode, IProject, IProjects } from '@/interfaces'
 import { LuPencil } from 'react-icons/lu';
 import { FaTrashAlt } from 'react-icons/fa';
 import { Badge } from './share/Badge';
 import { ProjectCard } from './share/ProjectCard';
+import { ButtonFloat } from '..';
+import { usePathname, useRouter,} from 'next/navigation'
 
 interface ProjectsListProps {
    projects: IProjects;
@@ -14,17 +18,35 @@ interface ProjectsListProps {
 
 export const ProjectList = ({ projects, displayMode }: ProjectsListProps) => {
 
+   const router = useRouter()
+   const pathname = usePathname()
+   const isAdmin: boolean = !!pathname.includes("admin")
+
    const getFullDate = (project: IProject) => {
       const myDate = new Date(project.createdAt)
       return `${myDate.getDate() < 10 ? "0" + myDate.getDate() : myDate.getDate()}/${myDate.getMonth()}/${myDate.getFullYear()}`
    }
 
    const handleEdithProject = (project: IProject) => {
-      console.log("handleEdithProject: ", project.slung);
+      if ( isAdmin ) {
+         router.push( `/admin/projects/${ project.slung }` )
+         return
+      }
+      router.push( `/projects/${ project.slung }` )
    }
 
    const handleDeleteProject = (project: IProject) => {
-      console.log("handleDeleteProject: ", project.id);
+      if ( isAdmin ) {
+         alert("modal con todo el kit")
+         return
+      }
+      console.log( "delete" );
+   }
+
+   const handleNewProject = ()=> {
+      if ( isAdmin ) {
+         router.push( "/admin/projects/new" )
+      }
    }
 
    return (<>
@@ -57,7 +79,13 @@ export const ProjectList = ({ projects, displayMode }: ProjectsListProps) => {
                         </td>
 
                         <td className="p-4">
-                           {"project.image"}
+                           <Image
+                              src={project?.image || placeholder.src}
+                              className="rounded-lg w-full object-cover w-5/12"
+                              alt={project.title || "No title"}
+                              width={500}
+                              height={500}
+                           />
                         </td>
 
                         <td className="p-4">
@@ -98,5 +126,6 @@ export const ProjectList = ({ projects, displayMode }: ProjectsListProps) => {
             ))}
          </div>
       }
+      <ButtonFloat onClick={handleNewProject} />
    </>)
 }

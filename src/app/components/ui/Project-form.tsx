@@ -8,7 +8,7 @@ import * as Yup from "yup"
 import { useStorage, useUI } from '@/context';
 import { IContentItem, IProject, Tags } from '@/interfaces';
 import { cn, TAGS, } from '@/lib';
-import { ImageFace } from '..';
+import { ButtonFloat, ImageFace } from '..';
 import { IoIosAdd } from "react-icons/io";
 import { ContentList } from './Content-List';
 import { toast } from 'sonner';
@@ -322,13 +322,7 @@ export const ProjectForm = ({ }: ProjectFormProps) => {
             <ContentList contentList={contentList} deleteContent={deleteContent} handleContentChange={handleContentChange} />
          </div>
 
-         <button
-            type='button'
-            onClick={addContent}
-            className="fixed bottom-7 right-7 z-10 outline-none cursor-pointer hover:bg-green-800 bg-green-600 rounded-full focus:ring-4 focus:ring-green-200 hover:text-white text-white border-none"
-         >
-            <IoIosAdd className='text-5xl' />
-         </button>
+         <ButtonFloat onClick={ addContent } />
       </form>
    )
 }
